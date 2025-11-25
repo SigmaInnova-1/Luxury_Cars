@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Cars</title>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-color: #000;
+      font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+    }
+
+    header {
+      background-color: #ffd900;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    header h1 {
+      margin: 0.5rem 0 1rem;
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin: 0;
+    }
+
+    nav ul li {
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ff0000;
+      font-size: 1.4rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      border-bottom: 1px solid #ff0000;
+    }
+
+    nav ul li a:hover {
+      color: #000;
+      border-bottom: 1px solid #000;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    article.Chapter {
+      background-color: #ccc;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    article.Chapter:hover {
+      transform: scale(1.03);
+    }
+
+    article img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: filter 0.8s ease;
+    }
+
+    article:hover img {
+      filter: grayscale(0%);
+    }
+
+    article p {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      line-height: 1.5rem;
+      background-color: #333;
+      width: 100%;
+      box-shadow: 0 1px 1px #ffd900;
+      padding: 1rem;
+      transition: opacity 0.5s ease;
+      font-size: 1.1rem;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    article:hover p {
+      opacity: 0;
+    }
+
+    article a {
+      display: inline-block;
+      padding: 1rem;
+      color: #ff0000;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    article a:hover {
+      color: #000;
+    }
+
+    /* -----------------------------
+       Dialog Style + Fade Animation
+    ------------------------------ */
+    dialog {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      border: 2px solid #ff0000;
+      line-height: 1.6rem;
+      border-radius: 12px;
+      background-color: #000;
+      color: #fff;
+      padding: 2rem;
+      overflow-y: auto;
+      scrollbar-color: #ffd900 #ff0000;
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    dialog[open] {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.4s ease;
+ 
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    dialog button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid #ff0000;
+      background-color: #ffd900;
+      color: #000;
+      padding: 0.2rem 0.8rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    dialog button:hover {
+      background-color: #ccc;
+    }
+
+    dialog h1 {
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      text-align: left;
+      font-style: italic;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid gold;
+      color: #ffd900;
+    }
+
+    footer {
+      background-color: #ffd900;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    footer small {
+      color: #ff0000;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+
+      article img {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.2rem;
+      }
+
+      nav ul li a {
+        font-size: 1rem;
+      }
+
+      article img {
+        height: 200px;
+      }
+
+      article p {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Luxury Cars</h1>
+    <nav>
+      <ul>
+        <li><a href="#"
+            onclick="document.getElementById('G-Wagen').showModal(); document.body.style.overflow = 'hidden'; return false;">
+            G-Wagen</a></li>
+        <li><a href="#"
+            onclick="document.getElementById('Lamborghini').showModal(); document.body.style.overflow = 'hidden'; return false;">Lamborghini</a>
+        </li>
+        <li><a href="#"
+            onclick="document.getElementById('Bugatti-Chiron').showModal(); document.body.style.overflow = 'hidden'; return false;">Bugatti
+            Chiron</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article class="Chapter">
+      <h2>G-Wagen</h2>
+      <img src="Images/G Class.jpg" alt="Image G Class.jpg">
+      <p>A luxurious and powerful car known for its iconic design and strong performance...</p>
+      <a href="#"
+        onclick="document.getElementById('G-Wagen').showModal(); document.body.style.overflow = 'hidden'; return false;">Read
+        More</a>
+    </article>
+    <article class="Chapter">
+      <h2>Lamborghini</h2>
+      <img src="Images/Lamborghini.png" alt="Image Lamborghini">
+      <p>A symbol of power, style, and Italian luxury with impressive performance...</p>
+      <a href="#"
+        onclick="document.getElementById('Lamborghini').showModal(); document.body.style.overflow = 'hidden'; return false;">Read
+        More</a>
+    </article>
+    <article class="Chapter">
+      <h2>Bugatti Chiron</h2>
+      <img src="Images/Bugatti.jpg" alt="Image Bugatti Chiron">
+      <p>An exclusive supercar with extreme speed, luxury, and precision in every detail...</p>
+      <a href="#"
+        onclick="document.getElementById('Bugatti-Chiron').showModal(); document.body.style.overflow = 'hidden'; return false;">Read
+        More</a>
+    </article>
+  </main>
+
+  <dialog id="G-Wagen">
+    <h1>G-Wagen</h1>
+    <button onclick="this.parentElement.close(); document.body.style.overflow='auto';">X</button>
+    <p>
+      The Mercedes-Benz G-Class, also known as the G-Wagen, is one of the most iconic SUV models in the world. It was
+      first
+      introduced in the late 1970s as a military vehicle but has since evolved into a symbol of luxury, power, and
+      status.
+      The G-Class is known for its boxy, timeless design that combines tradition with modern technology. Although it has
+      retained its classic look over the decades, it has received numerous upgrades that make it more comfortable and
+      sophisticated than ever before.
+    </p>
+    <p>
+      Under the hood lies impressive power. The G-Class is available with several engine options, with the most popular
+      being the G 63 AMG, equipped with a 4.0-liter V8 biturbo engine delivering over 585 horsepower. This gives the car
+      acceleration from 0 to 100 km/h in just around 4.5 seconds – remarkable for a vehicle of its size and weight.
+      Despite its enormous power, it remains stable and easy to control both on highways and in challenging off-road
+      conditions.
+    </p>
+    <p>
+      The interior of the G-Class is a masterpiece of luxury and craftsmanship. You’ll find premium materials such as
+      leather, aluminum, and carbon fiber. The seats are ergonomically designed for maximum comfort, and the latest
+      technologies like the MBUX infotainment system give the driver full control over navigation, sound, and settings.
+      The high seating position provides a feeling of authority and superior road visibility.
+    </p>
+    <p>
+      When it comes to off-road capabilities, the G-Class stands in a league of its own. It features permanent
+      four-wheel drive, three differential locks, and a low-range gear function, enabling it to tackle the most
+      challenging terrains with ease.
+    </p>
+  </dialog>
+
+  <dialog id="Lamborghini">
+    <h1>Lamborghini</h1>
+    <button onclick="this.parentElement.close(); document.body.style.overflow='auto';">X</button>
+    <p>
+      Lamborghini is one of the world’s most famous names in the supercar industry. Founded in Italy in 1963 by
+      Ferruccio
+      Lamborghini, it has since become a symbol of extreme performance, bold design, and Italian craftsmanship. Every
+      Lamborghini represents pure passion for speed and perfection.
+    </p>
+    <p>
+      Under the hood, Lamborghini delivers incredible power through its iconic V10 and V12 engines. Models such as the
+      Aventador, Huracán, and Revuelto combine explosive acceleration with precise handling and groundbreaking
+      aerodynamics. A Lamborghini can reach 100 km/h in under three seconds – performance that places it among the
+      fastest cars in the world.
+    </p>
+    <p>
+      The interior is a masterpiece of Italian luxury and modern technology. Every detail is carefully designed to give
+      the driver a unique experience. Materials such as Alcantara, carbon fiber, and hand-stitched leather create an
+      exclusive environment that exudes elegance and power.
+    </p>
+    <p>
+      Lamborghini’s design is instantly recognizable: sharp lines, low profiles, and aerodynamic shapes inspired by
+      fighter jets. This gives the car an aggressive and futuristic look that attracts attention wherever it goes.
+    </p>
+    <p>
+      Lamborghini is not only about speed – it’s about emotion, sound, and pure driving pleasure. It combines innovation
+      with tradition and offers an experience that is as intense as it is luxurious. For many car enthusiasts,
+      Lamborghini
+      is not just a car but a dream on four wheels.
+    </p>
+  </dialog>
+
+  <dialog id="Bugatti-Chiron">
+    <h1>Bugatti Chiron</h1>
+    <button onclick="this.parentElement.close(); document.body.style.overflow='auto';">X</button>
+    <p>
+      The Bugatti Chiron is a symbol of extreme performance, luxury, and technological perfection. As the successor to
+      the
+      legendary Veyron, the Chiron combines incredible power with elegant design and unmatched precision. Every Chiron
+      is
+      a masterpiece of engineering, pushing the limits of what a hypercar can achieve.
+    </p>
+    <p>
+      The Chiron is powered by an 8.0-liter W16 engine with four turbochargers, producing over 1,500 horsepower. This
+      allows it to accelerate from 0 to 100 km/h in under 2.5 seconds, with a top speed exceeding 420 km/h. Despite its
+      extreme power, the Chiron maintains stability and control thanks to advanced aerodynamics and sophisticated
+      driving
+      systems.
+    </p>
+    <p>
+      The interior of the Chiron blends luxury with technological finesse. Materials such as carbon fiber, leather, and
+      aluminum create a premium environment, while digital displays and intuitive controls give the driver complete
+      awareness and precision. Comfort and performance go hand in hand, with every detail designed for a unique driving
+      experience.
+    </p>
+    <p>
+      The design is both powerful and elegant, with sculpted lines that emphasize the car’s dynamics and speed even when
+      standing still. The Bugatti Chiron is not just a car – it’s an experience that unites art, innovation, and pure
+      engineering excellence.
+    </p>
+    <p>
+      The Bugatti Chiron appeals to those who seek the ultimate in speed, exclusivity, and prestige. It represents a
+      level
+      of luxury and engineering mastery that few cars can match, standing as an icon in the hypercar world for
+      generations
+      of enthusiasts.
+    </p>
+  </dialog>
+
+  <footer>
+    <small>&copy; 2025 Sigma &Sigma; Innova</small>
+  </footer>
+</body>
+
+</html>
